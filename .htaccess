@@ -1,0 +1,3 @@
+# Aktifkan fallback login demo lokal khusus akses localhost (127.0.0.1 / ::1)
+SetEnv APP_ENV development
+SetEnv SICAGUR_TEST_AUTH 1

@@ -1,0 +1,22 @@
+# Local environment and logs
+.env
+.env.*
+!.env.example
+*.log
+
+# Uploaded documents may contain personal and institutional data.
+# Keep only the access-control file and empty folder markers.
+uploads/*
+!uploads/.htaccess
+!uploads/*/
+uploads/*/*
+!uploads/*/.gitkeep
+
+# Local test fixtures contain reusable demo credentials or test identities.
+/database/seed_users.php
+/database/seed_profil_uji.php
+/database/create_demo_accounts.php
+
+# API reference exports include sample authentication data and identifiers.
+/Bridge API v2 (Auth & Profil).json
+/Dokumentasi_API_v2_Login_dan_Profil.docx
