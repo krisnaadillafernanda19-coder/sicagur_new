@@ -20,3 +20,7 @@ uploads/*/*
 # API reference exports include sample authentication data and identifiers.
 /Bridge API v2 (Auth & Profil).json
 /Dokumentasi_API_v2_Login_dan_Profil.docx
+
+# Internal review notes, not application documentation.
+/AUDIT_JUKNIS_2026.md
+/PERBAIKAN_SINKRONISASI.md
