@@ -468,6 +468,7 @@ $steps['018 sicagur_revisi_dan_pengembangan'] = function (PDO $p) {
             `kunjungan_ke` tinyint unsigned NOT NULL,
             `tanggal_kunjungan` date NOT NULL,
             `catatan_mentoring` text COLLATE utf8mb4_unicode_ci NOT NULL,
+            `link_drive` varchar(1000) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
             `dokumentasi_file` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
             `status` enum('Terjadwal','Selesai') COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'Selesai',
             `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
@@ -478,6 +479,7 @@ $steps['018 sicagur_revisi_dan_pengembangan'] = function (PDO $p) {
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
         $out[] = '  + tabel kunjungan_mentoring dibuat';
     }
+    $out[] = m_addCol($p, 'kunjungan_mentoring', 'link_drive', 'varchar(1000) COLLATE utf8mb4_unicode_ci DEFAULT NULL', 'catatan_mentoring');
 
     // 10. Tabel Persyaratan Prodi
     if (!m_tableExists($p, 'persyaratan_prodi')) {
