@@ -126,6 +126,7 @@ $steps['003 tabel pengajuan_lokasi'] = function (PDO $p) {
       `lokasi_id` int unsigned NOT NULL,
       `prioritas` tinyint unsigned NOT NULL DEFAULT '1',
       `status` enum('Diajukan','Disetujui','Ditolak','Dibatalkan') COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'Diajukan',
+      `alasan` text COLLATE utf8mb4_unicode_ci,
       `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
       `updated_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
       PRIMARY KEY (`id`),
@@ -479,8 +480,6 @@ $steps['018 sicagur_revisi_dan_pengembangan'] = function (PDO $p) {
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
         $out[] = '  + tabel kunjungan_mentoring dibuat';
     }
-    $out[] = m_addCol($p, 'kunjungan_mentoring', 'link_drive', 'varchar(1000) COLLATE utf8mb4_unicode_ci DEFAULT NULL', 'catatan_mentoring');
-
     // 10. Tabel Persyaratan Prodi
     if (!m_tableExists($p, 'persyaratan_prodi')) {
         $p->exec("CREATE TABLE `persyaratan_prodi` (
@@ -1008,6 +1007,14 @@ $steps['046 bridge_api_v2_fields'] = function (PDO $p) {
     $out[] = m_addCol($p, 'dpl', 'email_kampus', 'varchar(100) COLLATE utf8mb4_unicode_ci DEFAULT NULL', 'alamat');
     $out[] = m_addCol($p, 'dpl', 'status_kepegawaian', 'varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL', 'email_kampus');
     return $out;
+};
+
+$steps['047 missing_runtime_fields'] = function (PDO $p) {
+    return [
+        m_addCol($p, 'users', 'must_change_password', "tinyint(1) NOT NULL DEFAULT '0'", 'is_active'),
+        m_addCol($p, 'kunjungan_mentoring', 'link_drive', 'varchar(1000) COLLATE utf8mb4_unicode_ci DEFAULT NULL', 'catatan_mentoring'),
+        m_addCol($p, 'pengajuan_lokasi', 'alasan', 'text COLLATE utf8mb4_unicode_ci DEFAULT NULL', 'status'),
+    ];
 };
 
 
